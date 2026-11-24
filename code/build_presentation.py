@@ -27,6 +27,7 @@ hx = HexColor
 BG, CARD, INK, TEXT, MUTED = hx(S.BG), hx(S.CARD), hx(S.INK), hx(S.TEXT), hx(S.MUTED)
 ACC, GREEN, PURPLE, WHITE = hx(S.ORANGE), hx(S.GREEN), hx(S.PURPLE), hx("#FFFFFF")
 SOFT = hx("#D6D2CB")            # light text on dark slides
+RULE_C = hx(S.RULE)
 W, H, M = 960, 540, 40          # page size, side margin
 TOP = 446                       # top of the content area (title baseline at 466)
 TOTAL = 18
@@ -91,7 +92,8 @@ def course_tag(label, x=M, y=36, w=W - 2 * M, h=44):
 
 def banner(t, x=M, y=36, w=W - 2 * M, h=70, fs=20):
     rbox(x, y, w, h, INK)
-    text([t], x + 24, y + 8, w - 48, h - 16, st(fontSize=fs, leading=fs * 1.3, textColor=WHITE))
+    lh = fs * 1.3                                   # single-line banners: centre the line vertically
+    text([t], x + 24, y + (h - lh) / 2 - 1, w - 48, lh + 2, st(fontSize=fs, leading=lh, textColor=WHITE))
 
 
 def arrow(x0, y, x1, col=MUTED):
@@ -108,7 +110,8 @@ def num_dot(x, y, n, col=ACC, r=17):
 # ============ 1. TITLE ============
 new_slide(dark=True)
 c.setFillColor(ACC); c.rect(M + 20, 380, 70, 6, fill=1, stroke=0)
-c.setFillColor(WHITE); c.setFont("Seg-B", 68); c.drawString(M + 20, 300, "Gesture-to-Voice")
+fig("s_title_strip.png", W - M - 290, 150, 290, 330)       # real signals -> spectrogram
+c.setFillColor(WHITE); c.setFont("Seg-B", 60); c.drawString(M + 20, 300, "Gesture-to-Voice")
 c.setFillColor(SOFT); c.setFont("Seg-L", 28)
 c.drawString(M + 20, 252, "Turning eye, blink and brow movements")
 c.drawString(M + 20, 218, "directly into speech")
@@ -151,8 +154,7 @@ text(["<b>Who it is for:</b> people with ALS, brainstem stroke or locked-in synd
 # ============ 4. HISTORY ============
 new_slide("Past and current work", "Historical & current perspective")
 fig("s_timeline.png", M, 132, 880, 300)
-banner("<b>The gap I found:</b> eye gestures already become <i>clicks or text</i> [5,6], and lips or brain signals "
-       "become speech [12,13] — but nothing goes from eye &amp; brow movement <b>straight to speech</b>.", h=84)
+banner("<b>The gap:</b> eye/brow movement → <b>speech directly</b> — not found in prior work", h=70, fs=23)
 
 # ============ 5. COURSE MAP ============
 new_slide("Built from the course", "Linking to course concepts")
@@ -204,8 +206,8 @@ new_slide("It beats an oracle that knows the word", "Key highlight 4 · result")
 fig("s_baselines.png", M, 180, 430, 260)
 fig("s_training.png", 490, 140, 430, 300)
 text(["Error on 120 unseen test samples"], M, 146, 430, 26, P_CAP)
-banner(f"<b>Why?</b> Faster gestures came with faster speech, so movement also predicts <b>timing</b>. "
-       f"Word accuracy on unseen data: <b>{R['test_acc']:.2f}</b>.", h=84)
+banner(f"<b>Why?</b> Movement also predicts speaking <b>timing</b>  ·  word accuracy <b>{R['test_acc']:.2f}</b>",
+       h=70, fs=23)
 
 # ============ 10. SOUND ============
 new_slide("From eye movement to sound", "Key highlight 5 · result")
@@ -227,8 +229,8 @@ course_tag("Griffin-Lim phase recovery [4], from the spectrogram lectures")
 # ============ 12. NOISE ============
 new_slide("Robust to noisy sensors", "Key highlight 7 · robustness")
 fig("s_noise.png", M, 126, 880, 320)
-banner(f"Accuracy stays at <b>{R['noise_acc'][R['noise'].index(1.0)]:.2f}</b> even when the noise is as large as the "
-       "signal itself. Quality fades gradually instead of collapsing.", h=78)
+banner(f"<b>{R['noise_acc'][R['noise'].index(1.0)]:.2f}</b> accuracy with noise as large as the signal  ·  "
+       "fades gradually, no collapse", h=70, fs=23)
 
 # ============ 13. ABLATION ============
 new_slide("Which signal carries the meaning?", "Key highlight 8 · switching signals off")
@@ -241,8 +243,8 @@ course_tag("Inverse effectiveness: when one signal fails, the others matter more
 # ============ 14. CONFUSIONS ============
 new_slide("What goes wrong — and a surprise", "Key highlight 9 · inside the errors")
 fig("s_confusion.png", M, 104, 880, 340)
-banner("<b>Surprise:</b> without the brow, \"thanks\" is always heard as \"yes\" — even though only \"yes\" has a blink. "
-       "The model learned the brow as <i>positive evidence</i>.", y=30, h=70, fs=19)
+banner("<b>Surprise:</b> no brow → \"thanks\" heard as \"yes\"  ·  brow learned as <i>positive evidence</i>",
+       y=30, h=66, fs=23)
 
 # ============ 15. WHAT I LEARNED ============
 new_slide("What I learned", "What I learned")
@@ -284,13 +286,27 @@ for k, (head, col, items) in enumerate([
     c.setFillColor(INK); c.setFont("Seg-B", 25); c.drawString(x + 24, 382, head)
     bullets(items, x + 24, 50, bw - 46, 316, st(fontSize=23, leading=30, spaceAfter=20))
 
-# ============ 17. THANK YOU ============
-new_slide(dark=True)
-c.setFillColor(ACC); c.rect(M + 20, 330, 70, 6, fill=1, stroke=0)
-c.setFillColor(WHITE); c.setFont("Seg-B", 56); c.drawString(M + 20, 262, "Thank you")
-c.setFillColor(SOFT); c.setFont("Seg-L", 24); c.drawString(M + 20, 220, "Gesture-to-Voice  ·  Yendluri Yasaswi  ·  240150040")
-c.setFillColor(hx("#A9A49C")); c.setFont("Seg", 16)
-c.drawString(M + 20, 150, "Every number on these slides comes from a logged run of the project code.")
+# ============ 17. SUMMARY + THANK YOU (professor's format: recap, links box, thank you) ============
+new_slide("Summary", "Summary")
+bullets(["<b>Idea:</b> eye, blink and brow movement → speech, with no spelling",
+         "<b>Data:</b> 800 generated examples; look-alike gaze pairs",
+         "<b>Model:</b> encoder + attention → spectrogram → Griffin-Lim",
+         f"<b>Results:</b> beats the oracle · word accuracy {R['test_acc']:.2f} · robust to noise",
+         "<b>Insight:</b> blink and brow carry the meaning gaze can't",
+         "<b>Next:</b> real webcam recordings"], M, 150, W - 2 * M, 290, st(fontSize=21, leading=27, spaceAfter=7))
+c.setFillColor(ACC); c.setFont("Seg-B", 24); c.drawRightString(W - M, 122, "Thank you!")
+c.setStrokeColor(ACC); c.setLineWidth(2); c.roundRect(M, 36, W - 2 * M, 76, 10, fill=0, stroke=1)
+cols3 = [("Code, notebook & results", "github.com/yasaswiyendluri/gesture-to-voice"),
+         ("Student", "Yendluri Yasaswi · 240150040"),
+         ("Course", "DA3021 · Prof. Neeraj Kumar Sharma")]
+cw3 = [372, 222, 286]; x = M
+for k, (h1, v) in enumerate(cols3):
+    c.setFillColor(MUTED); c.setFont("Seg", 14); c.drawString(x + 18, 84, h1)
+    c.setFillColor(INK); c.setFont("Seg-SB", 15); c.drawString(x + 18, 56, v)
+    if k < 2:
+        c.setStrokeColor(RULE_C); c.setLineWidth(1.2); c.line(x + cw3[k], 48, x + cw3[k], 100)
+    x += cw3[k]
+c.linkURL("https://github.com/yasaswiyendluri/gesture-to-voice", (M, 36, M + 372, 112), relative=0)
 
 # ============ 18-19. REFERENCES ============
 refs = [l.strip() for l in open(os.path.join(HERE, "..", "deliverables", "references.md"), encoding="utf-8")

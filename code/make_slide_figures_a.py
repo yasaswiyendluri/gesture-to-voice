@@ -67,6 +67,22 @@ for x, lab in [(0.14, "i"), (0.33, "e"), (0.50, "s")]:
     ax.text(x, 72, lab, color="white", fontsize=24, weight="bold", ha="center")
 save(fig, O("s_preproc_mel.png"))
 
+# ---------- title-slide strip: real movement signals -> speech  (slot 290 x 330 pt, dark) ----------
+DARK, SOFTL = INK, "#D6D2CB"
+fig = plt.figure(figsize=(pt(290), pt(330)), facecolor=DARK)
+rows = [(S[i0, 1], GAZE, "gaze"), (S[i0, 2], EYELID, "blink"), (S[i0, 3], BROW, "brow")]
+for k, (sig, col, lab) in enumerate(rows):
+    a = fig.add_axes([0.02, 0.86 - k * 0.12, 0.96, 0.10]); a.set_facecolor(DARK); a.axis("off")
+    a.plot(t, sig, color=col, lw=2.4); a.set_xlim(-0.55, 3); a.set_ylim(-0.3, 1.1)   # same scale for all
+    a.text(-0.5, 0.35, lab, color=col, fontsize=14, weight="bold", va="center")
+ar = fig.add_axes([0, 0.43, 1, 0.07]); ar.axis("off"); ar.set_facecolor(DARK)
+ar.text(0.5, 0.5, "↓", color=ORANGE, fontsize=26, weight="bold", ha="center", va="center")
+a = fig.add_axes([0.02, 0.02, 0.96, 0.40])
+a.imshow(lm, origin="lower", aspect="auto", cmap="magma", extent=[0, 1.28, 0, 80], vmin=lm.max() - 9)
+a.set_xlim(0, 0.75); a.axis("off")
+a.text(0.72, 72, '"yes"', color="white", fontsize=16, weight="bold", ha="right")
+fig.savefig(O("s_title_strip.png"), facecolor=DARK); plt.close(fig)
+
 
 # ---------- diagram helpers ----------
 def box(ax, x, y, w, h, title, sub="", fc=CARD, tc=INK, sc=TEXT, fs=19):

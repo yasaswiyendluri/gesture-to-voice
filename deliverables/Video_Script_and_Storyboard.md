@@ -1,7 +1,7 @@
 # 10-Minute Video — Script & Storyboard
 **Gesture-to-Voice** · Yendluri Yasaswi (240150040) · DA3021 Multi-modal Data Processing and Learning · Prof. Neeraj Kumar Sharma
 
-**Target runtime: 9:15.** The brief says *strictly not more than 10 minutes*, so this leaves 45 s of slack.
+**Target runtime: 9:30.** The brief says *strictly not more than 10 minutes*, so this leaves 30 s of slack.
 **Pace:** about 140 words per minute (≈ 1,150 spoken words) plus a short audio demo.
 
 ---
@@ -42,9 +42,9 @@ The brief asks you to *"avoid reading directly from the slides"* and to show *"y
 | 14 | What goes wrong — and a surprise | Key highlights | 7:10 | 0:30 |
 | 15 | What I learned | What I learned | 7:40 | 0:35 |
 | 16 | Reflections | Reflections (a) + (b) | 8:15 | 0:45 |
-| 17 | Thank you | Close | 9:00 | 0:05 |
-| 18 | References | References | 9:05 | 0:10 |
-| | **End** | | **9:15** | |
+| 17 | Summary + Thank you | Summary | 9:00 | 0:20 |
+| 18 | References | References | 9:20 | 0:10 |
+| | **End** | | **9:30** | |
 
 ---
 
@@ -123,8 +123,9 @@ The brief asks you to *"avoid reading directly from the slides"* and to show *"y
 >
 > For improvement, the biggest step is real recordings from a webcam, because my data is synthetic. After that: predicting sounds instead of eight fixed words, clearer speech with a neural vocoder, and eventually the user's own voice, in real time."
 
-### 9:00–9:15 · Slides 17–18 — Thank you & references
-> "Thank you for watching. My references are on the last slide, along with the software and tools I used."
+### 9:00–9:30 · Slides 17–18 — Summary, thank you & references
+**Point at:** the bullets top to bottom, then the links box.
+> "To sum up: eye, blink and brow movement can be turned straight into speech, with no spelling. Blink and brow carry the meaning that gaze alone can't, the model beats an oracle that knew the word, and it holds up under heavy noise. The next step is real webcam recordings. The code, notebook and results are on GitHub at the link shown. Thank you for watching — my references are on the last slide."
 
 ---
 
