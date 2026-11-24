@@ -1,12 +1,5 @@
-# not part of this project
-AI-Resume-Analyzer/
-lectures mmd/
-.claude/
-da3021_code_bundle.zip
-
-# large data files, rebuilt by running ms1 and ms2
+# Generated data (recreate by running code/ms1_dataset.py and code/ms2_preprocess.py)
 *.npz
 
-# python cache and old run logs
+# Python cache
 __pycache__/
-code/prev_run/
