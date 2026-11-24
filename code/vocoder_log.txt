@@ -1,0 +1,4 @@
+condition                  | log-mel err all frames | speech frames
+true mel -> GL             | 0.069                  | 0.083
+generated mel -> GL        | 0.400                  | 0.567
+generated mel (no vocoder) | 0.380                  | 0.572

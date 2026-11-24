@@ -1,0 +1,2 @@
+shapes/finite/balance OK: (800, 4, 90) (800, 20480)
+nearest-mean acc | gaze only: 0.47 | gaze+blink+brow: 0.91

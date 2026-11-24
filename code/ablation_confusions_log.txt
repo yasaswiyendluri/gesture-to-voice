@@ -1,0 +1,5 @@
+all modalities  | errors   0 | 
+gaze only       | errors  61 | help->more x15, pain->no x15, thanks->yes x15, tired->water x15, no->water x1
+minus eyelid    | errors  30 | pain->no x15, tired->water x15
+minus brow      | errors  30 | help->more x15, thanks->yes x15
+minus velocity  | errors   3 | water->tired x2, no->pain x1

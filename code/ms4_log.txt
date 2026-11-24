@@ -1,0 +1,1 @@
+waveforms finite/bounded: OK | mean |log-mel error| true-vs-resynthesized: 0.400

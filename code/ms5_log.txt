@@ -1,0 +1,23 @@
+oracle class-mean baseline | L1 all 0.159 | L1 speech 0.230
+noise std 0.00 | L1 speech 0.130 | word acc 1.00
+noise std 0.25 | L1 speech 0.138 | word acc 0.99
+noise std 0.50 | L1 speech 0.151 | word acc 1.00
+noise std 0.75 | L1 speech 0.180 | word acc 1.00
+noise std 1.00 | L1 speech 0.226 | word acc 0.99
+noise std 1.50 | L1 speech 0.343 | word acc 0.77
+noise std 2.00 | L1 speech 0.408 | word acc 0.45
+noise std 3.00 | L1 speech 0.497 | word acc 0.23
+gaze only              | L1 all 0.334 | L1 speech 0.482 | word acc 0.49
+gaze+blink+brow        | L1 all 0.241 | L1 speech 0.269 | word acc 0.97
+full (6ch, trained)    | L1 all 0.083 | L1 speech 0.130 | word acc 1.00
+full minus eyelid      | L1 all 0.182 | L1 speech 0.310 | word acc 0.75
+full minus brow        | L1 all 0.203 | L1 speech 0.328 | word acc 0.75
+consistency check passed: noise=0 matches full-modality baseline
+
+| Condition             | L1 speech | Word acc |
+|------------------------|-----------|----------|
+| gaze only              | 0.482     | 0.49     |
+| gaze+blink+brow        | 0.269     | 0.97     |
+| full (6ch, trained)    | 0.130     | 1.00     |
+| full minus eyelid      | 0.310     | 0.75     |
+| full minus brow        | 0.328     | 0.75     |

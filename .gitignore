@@ -1,0 +1,12 @@
+# not part of this project
+AI-Resume-Analyzer/
+lectures mmd/
+.claude/
+da3021_code_bundle.zip
+
+# large data files, rebuilt by running ms1 and ms2
+*.npz
+
+# python cache and old run logs
+__pycache__/
+code/prev_run/

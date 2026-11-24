@@ -1,0 +1,107 @@
+{
+ "nm_gaze": 0.47,
+ "nm_all": 0.91,
+ "nm_raw4": 0.94,
+ "nm_filt4": 0.94,
+ "nm_vel6": 0.95,
+ "gl_roundtrip": 0.086,
+ "b_glob": 0.383,
+ "b_cls": 0.159,
+ "params": "0.54M",
+ "val_l1": 0.078,
+ "val_l1s": 0.13,
+ "val_acc": 1.0,
+ "test_l1": 0.083,
+ "test_l1s": 0.13,
+ "test_acc": 1.0,
+ "voc_err": 0.4,
+ "oracle_all": 0.159,
+ "oracle_l1s": 0.23,
+ "noise": [
+  0.0,
+  0.25,
+  0.5,
+  0.75,
+  1.0,
+  1.5,
+  2.0,
+  3.0
+ ],
+ "noise_l1s": [
+  0.13,
+  0.138,
+  0.151,
+  0.18,
+  0.226,
+  0.343,
+  0.408,
+  0.497
+ ],
+ "noise_acc": [
+  1.0,
+  0.99,
+  1.0,
+  1.0,
+  0.99,
+  0.77,
+  0.45,
+  0.23
+ ],
+ "ablation": {
+  "gaze only": {
+   "l1": 0.334,
+   "l1s": 0.482,
+   "acc": 0.49
+  },
+  "gaze+blink+brow": {
+   "l1": 0.241,
+   "l1s": 0.269,
+   "acc": 0.97
+  },
+  "full (6ch, trained)": {
+   "l1": 0.083,
+   "l1s": 0.13,
+   "acc": 1.0
+  },
+  "full minus eyelid": {
+   "l1": 0.182,
+   "l1s": 0.31,
+   "acc": 0.75
+  },
+  "full minus brow": {
+   "l1": 0.203,
+   "l1s": 0.328,
+   "acc": 0.75
+  }
+ },
+ "consistency_ok": true,
+ "voc_true_all": 0.069,
+ "voc_true_sp": 0.083,
+ "voc_gen_all": 0.4,
+ "voc_gen_sp": 0.567,
+ "voc_novoc_all": 0.38,
+ "voc_novoc_sp": 0.572,
+ "noise_bullets": [
+  "Word identity is <b>robust</b>: accuracy stays at 0.99-1.00 up to noise std 1.0 - noise as large as each channel's own spread.",
+  "Speech quality degrades <b>gracefully and monotonically</b>: speech-frame L1 0.130 &rarr; 0.226 at std 1.0, which is still just below the oracle class-mean (0.230).",
+  "Beyond std 1.5 the input is mostly noise: accuracy falls to 0.77, 0.45 and 0.23 (chance = 0.125). Training used only std 0.05 noise."
+ ],
+ "ablation_bullets": [
+  "<b>Gaze only &rarr; 0.49 word accuracy</b>, almost exactly the 0.5 ceiling: 60 of its 61 errors fall inside the four gaze-sharing pairs (yes/thanks, no/pain, water/tired, help/more).",
+  "<b>Removing the eyelid</b> &rarr; 0.75: pain is heard as \"no\" and tired as \"water\" (the words defined by <i>extra</i> blinks).",
+  "<b>Removing the brow</b> &rarr; 0.75: thanks becomes \"yes\" and help becomes \"more\". Blinks alone could in principle still separate these, so the model treats a brow raise as <i>positive evidence</i>; it did not learn \"no blink means thanks\".",
+  "<b>Removing velocity</b> barely changes accuracy (0.97) but doubles speech-frame L1 (0.130 &rarr; 0.269): velocity carries <i>timing</i>, not word identity.",
+  "Caveat: channels are zeroed at test time without retraining, so this measures what the trained model <i>relies on</i>."
+ ],
+ "glance_noise_big": "0.99 @ std 1",
+ "glance_noise_lab": "word accuracy with heavy Gaussian sensor noise (std 1.0 in z-units)",
+ "glance_abl_big": "0.49 / 0.75 / 1.00",
+ "glance_abl_lab": "word accuracy: gaze only / minus eyelid or brow / all modalities",
+ "surprise_bullets": [
+  "<b>Beating the oracle</b>: movement also encodes <i>timing</i>",
+  "<b>Velocity</b>: useless for the word, vital for timing",
+  "<b>Shortcuts</b>: the brow taken as positive evidence",
+  "<b>My own mistakes</b>: I blamed the vocoder (wrong units), and plotted against the wrong baseline",
+  "<b>Fast word, slow voice</b>: word right by epoch 15, speech improving to epoch 60"
+ ]
+}

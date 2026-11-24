@@ -1,0 +1,3 @@
+shapes/finite/normalisation OK: (800, 6, 90) (800, 80, 161)
+nearest-mean acc | raw 4ch: 0.94 | filtered 4ch: 0.94 | filtered+velocity 6ch: 0.95
+Griffin-Lim round-trip mean |log-mel error| on speech frames: 0.086 (log units)
