@@ -60,10 +60,13 @@ code/
   ablation_confusions.py which words get confused when a signal is removed
   ms3_model.pt           trained model weights
   *_log.txt              logs of the runs behind every reported number
-Untitled22.ipynb         original Colab notebook (milestones 1–4)
+Gesture2Voice.ipynb      the whole project in one notebook (milestones 1–5 + analyses), with outputs
 ```
 
 ## How to run
+
+Easiest: open **`Gesture2Voice.ipynb`** and run all cells (about 25 minutes on a CPU, mostly training).
+Or run the scripts one by one:
 
 ```bash
 pip install numpy scipy matplotlib librosa torch soundfile

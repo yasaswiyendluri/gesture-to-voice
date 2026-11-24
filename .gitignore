@@ -1,5 +1,6 @@
 # Generated data (recreate by running code/ms1_dataset.py and code/ms2_preprocess.py)
 *.npz
 
-# Python cache
+# Python cache and Jupyter autosaves
 __pycache__/
+.ipynb_checkpoints/

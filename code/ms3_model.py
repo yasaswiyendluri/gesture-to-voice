@@ -78,6 +78,7 @@ if __name__ == "__main__":
     ax[0].axhline(b_glob, ls=":", c="gray", label="global-mean baseline")
     ax[0].set_xlabel("epoch"); ax[0].set_ylabel("L1 (z-scored log-mel)"); ax[0].legend(fontsize=7)
     ax[1].plot(ep, h[:, 2], c="g"); ax[1].set_xlabel("epoch"); ax[1].set_ylabel("val word accuracy (aux head)")
+    plt.suptitle("Fig. 4 - Training: L1 loss vs. baselines, and validation word accuracy", fontsize=10)
     plt.tight_layout(); plt.savefig("fig4_training.png", dpi=130); plt.close()
 
     model.eval(); j = idx[2][int(np.where(Y[idx[2]].numpy() == CLASSES.index("thanks"))[0][0])]
@@ -86,4 +87,5 @@ if __name__ == "__main__":
     for a, img, ttl in ((ax[0], M[j].numpy(), 'target "thanks"'), (ax[1], pm, "generated from movement")):
         a.imshow(img, origin="lower", aspect="auto", cmap="magma", extent=[0, 1.28, 0, 80], vmin=M[j].min(), vmax=M[j].max())
         a.set_title(ttl); a.set_xlabel("time (s)"); a.set_ylabel("mel bin")
-    plt.tight_layout(); plt.savefig("fig5_pred_vs_target.png", dpi=130)
+    plt.suptitle('Fig. 5 - Held-out test word "thanks": target mel vs. mel generated from movement', fontsize=10)
+    plt.tight_layout(); plt.savefig("fig5_pred_vs_target.png", dpi=130); plt.close()
