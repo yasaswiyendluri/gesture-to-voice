@@ -13,13 +13,17 @@ FONTS = {"regular": "segoeui.ttf", "semibold": "seguisb.ttf", "bold": "segoeuib.
          "light": "segoeuil.ttf", "italic": "segoeuii.ttf"}
 
 # ---- palette ----
-BG = "#FAF7F2"        # slide background (warm off-white)
-CARD = "#F0EBE3"      # card / panel surface
-INK = "#202124"       # titles, primary text, dark slides (charcoal)
-TEXT = "#3C3D42"      # body text
-MUTED = "#7D7A74"     # captions, axes (warm grey)
-RULE = "#DAD4CA"      # thin lines
-GRAY = "#B3ADA3"      # baselines / context bars
+# Matches the professor's slide style: white background, teal headings, plain dark text.
+BG = "#FFFFFF"        # slide background (white)
+CARD = "#F3F4F4"      # light panel surface
+INK = "#222222"       # primary text
+TEXT = "#333333"      # body text
+MUTED = "#808080"     # captions, axes
+RULE = "#D9D9D9"      # thin lines
+GRAY = "#B5B5B5"      # baselines / context bars
+TEAL = "#3A968E"      # titles and the model's boxes (professor's teal)
+TEAL_LIGHT = "#5BAEA6"  # subheadings
+TEAL_TINT = "#E6F2F1"   # light teal panels
 
 GREEN, ORANGE, PURPLE = "#14967a", "#e2622b", "#8a4fc4"   # validated chart slots
 ACCENT = ORANGE                                           # "the point" colour

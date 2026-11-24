@@ -67,21 +67,20 @@ for x, lab in [(0.14, "i"), (0.33, "e"), (0.50, "s")]:
     ax.text(x, 72, lab, color="white", fontsize=24, weight="bold", ha="center")
 save(fig, O("s_preproc_mel.png"))
 
-# ---------- title-slide strip: real movement signals -> speech  (slot 290 x 330 pt, dark) ----------
-DARK, SOFTL = INK, "#D6D2CB"
-fig = plt.figure(figsize=(pt(290), pt(330)), facecolor=DARK)
+# ---------- title-slide strip: movement signals -> speech, horizontal (slot 880 x 190 pt, white) ----------
+fig = plt.figure(figsize=(pt(880), pt(190)))
 rows = [(S[i0, 1], GAZE, "gaze"), (S[i0, 2], EYELID, "blink"), (S[i0, 3], BROW, "brow")]
 for k, (sig, col, lab) in enumerate(rows):
-    a = fig.add_axes([0.02, 0.86 - k * 0.12, 0.96, 0.10]); a.set_facecolor(DARK); a.axis("off")
-    a.plot(t, sig, color=col, lw=2.4); a.set_xlim(-0.55, 3); a.set_ylim(-0.3, 1.1)   # same scale for all
-    a.text(-0.5, 0.35, lab, color=col, fontsize=14, weight="bold", va="center")
-ar = fig.add_axes([0, 0.43, 1, 0.07]); ar.axis("off"); ar.set_facecolor(DARK)
-ar.text(0.5, 0.5, "↓", color=ORANGE, fontsize=26, weight="bold", ha="center", va="center")
-a = fig.add_axes([0.02, 0.02, 0.96, 0.40])
+    a = fig.add_axes([0.0, 0.70 - k * 0.32, 0.56, 0.28]); a.axis("off")
+    a.plot(t, sig, color=col, lw=2.6); a.set_xlim(-0.5, 3); a.set_ylim(-0.3, 1.1)   # same scale for all
+    a.text(-0.45, 0.35, lab, color=col, fontsize=16, weight="bold", va="center")
+ar = fig.add_axes([0.57, 0.0, 0.09, 1.0]); ar.axis("off")
+ar.text(0.5, 0.5, "→", color=ORANGE, fontsize=40, weight="bold", ha="center", va="center")
+a = fig.add_axes([0.67, 0.03, 0.33, 0.94])
 a.imshow(lm, origin="lower", aspect="auto", cmap="magma", extent=[0, 1.28, 0, 80], vmin=lm.max() - 9)
 a.set_xlim(0, 0.75); a.axis("off")
-a.text(0.72, 72, '"yes"', color="white", fontsize=16, weight="bold", ha="right")
-fig.savefig(O("s_title_strip.png"), facecolor=DARK); plt.close(fig)
+a.text(0.72, 70, '"yes"', color="white", fontsize=18, weight="bold", ha="right")
+fig.savefig(O("s_title_strip.png")); plt.close(fig)
 
 
 # ---------- diagram helpers ----------
@@ -101,14 +100,14 @@ def canvas_ax(wpt, hpt):
     return fig, ax
 
 
-LIGHT = "#E9E4DB"
+LIGHT = "#EDEDED"
 
 # ---------- 4. architecture  (slot 880 x 300 pt; diagram units = points) ----------
 fig, ax = canvas_ax(880, 300)
 y0, h = 120, 150
 box(ax, 0, y0, 160, h, "Movement", "gaze, eyelid,\nbrow, velocity\n6 ch × 3 s", fc=GREEN_TINT)
-box(ax, 195, y0, 180, h, "Encoder", "Conv1D → BiGRU\nreads the whole\ngesture", fc=INK, tc="white", sc="#D4D1CB")
-box(ax, 410, y0, 200, h, "Attention", "161 queries: \"where\nshould this moment\nof speech look?\"", fc=INK, tc="white", sc="#D4D1CB")
+box(ax, 195, y0, 180, h, "Encoder", "Conv1D → BiGRU\nreads the whole\ngesture", fc=TEAL, tc="white", sc="#E3F2F0")
+box(ax, 410, y0, 200, h, "Attention", "161 queries: \"where\nshould this moment\nof speech look?\"", fc=TEAL, tc="white", sc="#E3F2F0")
 box(ax, 645, y0, 105, h, "Mel", "80 bands\n× 161", fc=ORANGE_TINT)
 box(ax, 785, y0, 95, h, "Audio", "Griffin-\nLim", fc=ORANGE, tc="white", sc="#FFE6D9")
 for a, b in [(160, 195), (375, 410), (610, 645), (750, 785)]: arr(ax, a, y0 + h / 2, b, y0 + h / 2)
@@ -125,7 +124,7 @@ for x, lab in zip(xs, ["Eye / blink", "Pick letters\none by one", "Text", "Text-
 for a, b in zip(xs[:-1], xs[1:]): arr(ax, a + w, 211, b, 211, col=MUTED)
 ax.text(0, 262, "TODAY  ·  a few words per minute", fontsize=17, color=MUTED, weight="bold")
 box(ax, 0, 10, w, 86, "Gaze, blink,\nbrow", fc=GREEN_TINT, fs=19)
-box(ax, 270, 10, 340, 86, "Gesture2Voice", fc=INK, tc="white", fs=23)
+box(ax, 270, 10, 340, 86, "Gesture2Voice", fc=TEAL, tc="white", fs=23)
 box(ax, 720, 10, w, 86, "Voice", fc=ORANGE, tc="white", fs=23)
 arr(ax, w, 53, 270, 53); arr(ax, 610, 53, 720, 53)
 ax.text(0, 110, "THIS PROJECT  ·  no spelling, no text, live", fontsize=17, color=ORANGE, weight="bold")
